@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participa - EcoVecinos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #8bc34a 0%, #689f38 100%);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .points-overview {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .points-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 20px 0;
+        }
+
+        .points-progress {
+            background: var(--very-light-green);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .points-progress-bar {
+            background: linear-gradient(90deg, var(--primary-green), var(--dark-green));
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .badges-earned {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge-item {
+            background: var(--very-light-green);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .badge-item:hover {
+            transform: translateY(-5px);
+            background: var(--light-green);
+        }
+
+        .badge-item.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .badge-item i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .badge-gold { color: #fbbf24; }
+        .badge-silver { color: #94a3b8; }
+        .badge-bronze { color: #cd7f32; }
+        .badge-green { color: var(--primary-green); }
+
+        .activity-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .activity-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--light-green);
+        }
+
+        .activity-content img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .activity-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--very-light-green);
+            margin-top: 15px;
+        }
+
+        .activity-actions button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .activity-actions button:hover {
+            color: var(--primary-green);
+        }
+
+        .activity-actions button.liked {
+            color: var(--primary-green);
+        }
+
+        .upload-section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--light-green);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--very-light-green);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-green);
+            background: var(--light-green);
+        }
+
+        .upload-area i {
+            font-size: 4rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .reward-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .reward-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: var(--very-light-green);
+        }
+
+        .reward-body {
+            padding: 20px;
+        }
+
+        .reward-body h4 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .reward-cost {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid var(--very-light-green);
+        }
+
+        .reward-cost .cost {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .campaign-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .campaign-banner {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .campaign-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+        }
+
+        .campaign-banner-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .campaign-banner-content i {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .campaign-body {
+            padding: 25px;
+        }
+
+        .campaign-progress {
+            margin: 20px 0;
+        }
+
+        .campaign-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--very-light-green);
+            border-radius: var(--border-radius);
+        }
+
+        .campaign-stat strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+
+        .participants-list {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .participants-avatars {
+            display: flex;
+            margin-left: -10px;
+        }
+
+        .participants-avatars img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            margin-left: -10px;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .points-display {
+                font-size: 2.5rem;
+            }
+
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>EcoVecinos</span>
+            </a>
+            <nav class="nav-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-list" id="navList">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="informate.html"><i class="fas fa-info-circle"></i> Infórmate</a></li>
+                    <li><a href="participa.html" class="active"><i class="fas fa-users"></i> Participa</a></li>
+                    <li><a href="logros.html"><i class="fas fa-trophy"></i> Logros</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-users"></i> Participa</h1>
+            <p>Comparte, gana puntos y canjea recompensas</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section>
+        <div class="container">
+            <!-- Puntos e Insignias -->
+            <div class="points-overview">
+                <h2 style="color: var(--dark-green);">
+                    <i class="fas fa-star"></i> Tus Puntos e Insignias
+                </h2>
+                <div class="points-display">
+                    <i class="fas fa-coins" style="font-size: 2.5rem; margin-right: 10px;"></i>
+                    <span id="userPoints">420</span> puntos
+                </div>
+                <p style="color: var(--text-light);">Faltan 80 puntos para el siguiente nivel</p>
+                <div class="points-progress">
+                    <div class="points-progress-bar" style="width: 84%"></div>
+                </div>
+
+                <h3 style="color: var(--dark-green); margin-top: 30px; margin-bottom: 15px;">Tus Insignias</h3>
+                <div class="badges-earned">
+                    <div class="badge-item">
+                        <i class="fas fa-recycle badge-green"></i>
+                        <p><strong>Reciclador</strong></p>
+                        <small>Nivel 3</small>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fas fa-leaf badge-gold"></i>
+                        <p><strong>Eco Warrior</strong></p>
+                        <small>Nivel 2</small>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fas fa-users badge-silver"></i>
+                        <p><strong>Comunitario</strong></p>
+                        <small>Nivel 1</small>
+                    </div>
+                    <div class="badge-item locked">
+                        <i class="fas fa-trophy badge-bronze"></i>
+                        <p><strong>Líder Verde</strong></p>
+                        <small>Bloqueado</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <!-- Registro Visual del Reciclaje -->
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-camera"></i> Registro Visual del Reciclaje
+                    </h2>
+
+                    <div class="upload-section mb-3">
+                        <h3 style="color: var(--dark-green); margin-bottom: 20px;">Comparte tu Actividad</h3>
+                        <form id="activityForm" onsubmit="handleActivityUpload(event)">
+                            <div class="form-group">
+                                <textarea id="activityDescription" rows="3" placeholder="Describe tu acción ecológica..."></textarea>
+                            </div>
+
+                            <div class="upload-area" onclick="document.getElementById('activityImage').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4 style="color: var(--dark-green);">Sube una Foto</h4>
+                                <p style="color: var(--text-light);">Muestra tu progreso en el reciclaje</p>
+                            </div>
+                            <input type="file" id="activityImage" accept="image/*" style="display: none;" onchange="previewActivity(event)">
+                            <div id="activityPreview" style="margin-top: 15px;"></div>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-2">
+                                <i class="fas fa-paper-plane"></i> Publicar (+30 puntos)
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Feed de Actividades -->
+                    <h3 style="color: var(--dark-green); margin-bottom: 20px;">
+                        <i class="fas fa-images"></i> Actividades Recientes
+                    </h3>
+
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=4ade80&color=fff" alt="Maria Lopez">
+                            <div style="flex: 1;">
+                                <h4 style="color: var(--dark-green); margin-bottom: 3px;">María López</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Hace 2 horas</p>
+                            </div>
+                            <span class="badge badge-success">+50 pts</span>
+                        </div>
+                        <p>¡Separé correctamente todos los residuos hoy! Plástico, papel y vidrio. 🌱</p>
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop" alt="Activity">
+                        <div class="activity-actions">
+                            <button class="liked">
+                                <i class="fas fa-heart"></i>
+                                <span>24</span>
+                            </button>
+                            <button>
+                                <i class="fas fa-comment"></i>
+                                <span>5</span>
+                            </button>
+                            <button>
+                                <i class="fas fa-share"></i>
+                                Compartir
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&background=22c55e&color=fff" alt="Carlos Ruiz">
+                            <div style="flex: 1;">
+                                <h4 style="color: var(--dark-green); margin-bottom: 3px;">Carlos Ruiz</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">Hace 5 horas</p>
+                            </div>
+                            <span class="badge badge-success">+75 pts</span>
+                        </div>
+                        <p>Inicié mi compost casero. ¡Es más fácil de lo que pensaba! 🌿</p>
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Activity">
+                        <div class="activity-actions">
+                            <button>
+                                <i class="fas fa-heart"></i>
+                                <span>18</span>
+                            </button>
+                            <button>
+                                <i class="fas fa-comment"></i>
+                                <span>3</span>
+                            </button>
+                            <button>
+                                <i class="fas fa-share"></i>
+                                Compartir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canje de Puntos y Campañas -->
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-gift"></i> Canje de Puntos
+                    </h2>
+
+                    <div class="rewards-grid mb-4">
+                        <div class="reward-card">
+                            <div class="reward-image" style="background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-tree" style="font-size: 4rem; color: var(--white);"></i>
+                            </div>
+                            <div class="reward-body">
+                                <h4>Árbol Plantado a tu Nombre</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">
+                                    Planta un árbol en el parque comunitario
+                                </p>
+                                <div class="reward-cost">
+                                    <span class="cost">
+                                        <i class="fas fa-coins"></i> 500
+                                    </span>
+                                    <button class="btn btn-primary" onclick="redeemReward(500, 'Árbol')">
+                                        Canjear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reward-card">
+                            <div class="reward-image" style="background: #4ade80; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-shopping-bag" style="font-size: 4rem; color: var(--white);"></i>
+                            </div>
+                            <div class="reward-body">
+                                <h4>Kit de Reciclaje Premium</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">
+                                    Set completo de contenedores
+                                </p>
+                                <div class="reward-cost">
+                                    <span class="cost">
+                                        <i class="fas fa-coins"></i> 300
+                                    </span>
+                                    <button class="btn btn-primary" onclick="redeemReward(300, 'Kit')">
+                                        Canjear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reward-card">
+                            <div class="reward-image" style="background: #86efac; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-certificate" style="font-size: 4rem; color: var(--dark-green);"></i>
+                            </div>
+                            <div class="reward-body">
+                                <h4>Certificado Eco-Friendly</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">
+                                    Reconocimiento oficial
+                                </p>
+                                <div class="reward-cost">
+                                    <span class="cost">
+                                        <i class="fas fa-coins"></i> 150
+                                    </span>
+                                    <button class="btn btn-primary" onclick="redeemReward(150, 'Certificado')">
+                                        Canjear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reward-card">
+                            <div class="reward-image" style="background: #bbf7d0; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-tshirt" style="font-size: 4rem; color: var(--dark-green);"></i>
+                            </div>
+                            <div class="reward-body">
+                                <h4>Camiseta EcoVecinos</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">
+                                    Edición limitada
+                                </p>
+                                <div class="reward-cost">
+                                    <span class="cost">
+                                        <i class="fas fa-coins"></i> 200
+                                    </span>
+                                    <button class="btn btn-primary" onclick="redeemReward(200, 'Camiseta')">
+                                        Canjear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campañas Ecológicas -->
+                    <h2 class="section-title mt-4">
+                        <i class="fas fa-bullhorn"></i> Campañas Activas
+                    </h2>
+
+                    <div class="campaign-card">
+                        <div class="campaign-banner">
+                            <div class="campaign-banner-content">
+                                <i class="fas fa-recycle"></i>
+                                <h3>Octubre Sin Plástico</h3>
+                            </div>
+                        </div>
+                        <div class="campaign-body">
+                            <p style="color: var(--text-dark); margin-bottom: 15px;">
+                                Únete al desafío de reducir el uso de plástico de un solo uso durante todo octubre. ¡Cada acción cuenta!
+                            </p>
+
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <strong>45</strong>
+                                    <span style="color: var(--text-light);">Participantes</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <strong>328 kg</strong>
+                                    <span style="color: var(--text-light);">Plástico Evitado</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <strong>18</strong>
+                                    <span style="color: var(--text-light);">Días Restantes</span>
+                                </div>
+                            </div>
+
+                            <div class="campaign-progress">
+                                <p style="color: var(--text-light); margin-bottom: 8px;">Progreso de la meta</p>
+                                <div class="points-progress">
+                                    <div class="points-progress-bar" style="width: 65%"></div>
+                                </div>
+                                <p style="color: var(--text-light); font-size: 0.9rem; text-align: right;">65% completado</p>
+                            </div>
+
+                            <div class="participants-list">
+                                <div class="participants-avatars">
+                                    <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=4ade80&color=fff" alt="">
+                                    <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&background=22c55e&color=fff" alt="">
+                                    <img src="https://ui-avatars.com/api/?name=Ana+Torres&background=86efac&color=fff" alt="">
+                                    <img src="https://ui-avatars.com/api/?name=Pedro+Gomez&background=bbf7d0&color=333" alt="">
+                                </div>
+                                <span style="color: var(--text-light); font-size: 0.9rem;">y 41 vecinos más</span>
+                            </div>
+
+                            <button class="btn btn-primary btn-block mt-2" onclick="joinCampaign('Octubre Sin Plástico')">
+                                <i class="fas fa-hand-paper"></i> Unirme a la Campaña (+100 pts)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="campaign-card">
+                        <div class="campaign-banner" style="background: linear-gradient(135deg, #4ade80, #22c55e);">
+                            <div class="campaign-banner-content">
+                                <i class="fas fa-seedling"></i>
+                                <h3>Compost Comunitario</h3>
+                            </div>
+                        </div>
+                        <div class="campaign-body">
+                            <p style="color: var(--text-dark); margin-bottom: 15px;">
+                                Aprende a hacer compost y ayuda a reducir los residuos orgánicos del condominio.
+                            </p>
+
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <strong>32</strong>
+                                    <span style="color: var(--text-light);">Participantes</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <strong>156 kg</strong>
+                                    <span style="color: var(--text-light);">Compost Creado</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <strong>25</strong>
+                                    <span style="color: var(--text-light);">Días Restantes</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-block" onclick="joinCampaign('Compost Comunitario')">
+                                <i class="fas fa-hand-paper"></i> Unirme a la Campaña (+75 pts)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-leaf"></i> EcoVecinos</h4>
+                    <p>Construyendo comunidades sostenibles, un vecino a la vez.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="informate.html">Infórmate</a></li>
+                        <li><a href="participa.html">Participa</a></li>
+                        <li><a href="logros.html">Logros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@ecovecinos.com</p>
+                    <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoVecinos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu toggle
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('navList').classList.toggle('active');
+        });
+
+        // Preview activity image
+        function previewActivity(event) {
+            const preview = document.getElementById('activityPreview');
+            const file = event.target.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" style="width: 100%; border-radius: 12px; box-shadow: var(--shadow);" alt="Preview">
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle activity upload
+        function handleActivityUpload(event) {
+            event.preventDefault();
+            
+            const description = document.getElementById('activityDescription').value;
+            const image = document.getElementById('activityImage').files[0];
+            
+            if (!description && !image) {
+                showNotification('Agrega una descripción o una foto', 'warning');
+                return;
+            }
+            
+            // Add points
+            const currentPoints = parseInt(document.getElementById('userPoints').textContent);
+            document.getElementById('userPoints').textContent = currentPoints + 30;
+            
+            showNotification('¡Actividad publicada! +30 puntos ganados', 'success');
+            
+            // Reset form
+            document.getElementById('activityForm').reset();
+            document.getElementById('activityPreview').innerHTML = '';
+        }
+
+        // Redeem reward
+        function redeemReward(cost, reward) {
+            const currentPoints = parseInt(document.getElementById('userPoints').textContent);
+            
+            if (currentPoints < cost) {
+                showNotification(`Necesitas ${cost - currentPoints} puntos más para canjear este premio`, 'warning');
+                return;
+            }
+            
+            if (confirm(`¿Deseas canjear ${cost} puntos por: ${reward}?`)) {
+                document.getElementById('userPoints').textContent = currentPoints - cost;
+                showNotification(`¡${reward} canjeado exitosamente! -${cost} puntos`, 'success');
+            }
+        }
+
+        // Join campaign
+        function joinCampaign(campaignName) {
+            const points = campaignName.includes('Plástico') ? 100 : 75;
+            const currentPoints = parseInt(document.getElementById('userPoints').textContent);
+            document.getElementById('userPoints').textContent = currentPoints + points;
+            
+            showNotification(`¡Te uniste a "${campaignName}"! +${points} puntos`, 'success');
+        }
+
+        // Like button functionality
+        document.querySelectorAll('.activity-actions button').forEach(button => {
+            if (button.querySelector('.fa-heart')) {
+                button.addEventListener('click', function() {
+                    const span = this.querySelector('span');
+                    let count = parseInt(span.textContent);
+                    
+                    if (this.classList.contains('liked')) {
+                        this.classList.remove('liked');
+                        span.textContent = count - 1;
+                    } else {
+                        this.classList.add('liked');
+                        span.textContent = count + 1;
+                    }
+                });
+            }
+        });
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                z-index: 9999;
+                animation: slideInRight 0.3s ease;
+                min-width: 300px;
+                max-width: 500px;
+            `;
+            
+            const icon = type === 'success' ? 'check-circle' : 
+                        type === 'warning' ? 'exclamation-triangle' :
+                        type === 'danger' ? 'exclamation-circle' : 
+                        'info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

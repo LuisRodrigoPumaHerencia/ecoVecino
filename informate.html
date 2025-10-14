@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infórmate - EcoVecinos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--red) 0%, #c62828 100%);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .alert-card {
+            background: var(--white);
+            border-left: 5px solid var(--red);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .alert-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .alert-card.high-priority {
+            border-left-color: var(--red);
+        }
+
+        .alert-card.medium-priority {
+            border-left-color: var(--orange);
+        }
+
+        .alert-card.low-priority {
+            border-left-color: var(--yellow);
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .alert-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-green);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .alert-time {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .calendar-container {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h3 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-nav button:hover {
+            background: var(--dark-green);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-green);
+            padding: 10px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 2px solid var(--very-light-green);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: var(--very-light-green);
+            border-color: var(--primary-green);
+        }
+
+        .calendar-day.has-event {
+            background: var(--very-light-green);
+            border-color: var(--primary-green);
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-green);
+            border-radius: 50%;
+        }
+
+        .calendar-day.today {
+            background: var(--primary-green);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .event-list {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--very-light-green);
+        }
+
+        .event-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: var(--very-light-green);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .event-item:hover {
+            background: var(--light-green);
+        }
+
+        .event-date {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .event-date .day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .event-date .month {
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-info h4 {
+            color: var(--dark-green);
+            margin-bottom: 5px;
+        }
+
+        .event-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .incident-form {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .incident-category {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .category-btn {
+            padding: 15px;
+            border: 2px solid var(--light-green);
+            border-radius: var(--border-radius);
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .category-btn:hover,
+        .category-btn.selected {
+            background: var(--very-light-green);
+            border-color: var(--primary-green);
+        }
+
+        .category-btn i {
+            font-size: 2rem;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .image-upload {
+            border: 2px dashed var(--light-green);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary-green);
+            background: var(--very-light-green);
+        }
+
+        .image-upload i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                gap: 5px;
+            }
+
+            .calendar-day {
+                font-size: 0.9rem;
+                padding: 5px;
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>EcoVecinos</span>
+            </a>
+            <nav class="nav-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-list" id="navList">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="informate.html" class="active"><i class="fas fa-info-circle"></i> Infórmate</a></li>
+                    <li><a href="participa.html"><i class="fas fa-users"></i> Participa</a></li>
+                    <li><a href="logros.html"><i class="fas fa-trophy"></i> Logros</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-info-circle"></i> Infórmate</h1>
+            <p>Mantente al día con alertas, calendario y reporta incidencias</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section>
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- Alertas de Horarios de Recojo -->
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i> Alertas de Horarios de Recojo
+                    </h2>
+
+                    <div class="alert-card high-priority">
+                        <div class="alert-header">
+                            <div class="alert-title">
+                                <i class="fas fa-exclamation-circle" style="color: var(--red);"></i>
+                                <span>Recojo de Residuos Orgánicos</span>
+                            </div>
+                            <span class="badge badge-danger">Hoy</span>
+                        </div>
+                        <p style="color: var(--text-dark); margin-bottom: 10px;">
+                            El camión de residuos orgánicos pasará hoy entre las 14:00 y 16:00 hrs.
+                        </p>
+                        <div class="alert-time">
+                            <i class="fas fa-clock"></i> Publicado hace 2 horas
+                        </div>
+                    </div>
+
+                    <div class="alert-card medium-priority">
+                        <div class="alert-header">
+                            <div class="alert-title">
+                                <i class="fas fa-recycle" style="color: var(--orange);"></i>
+                                <span>Recojo de Reciclables</span>
+                            </div>
+                            <span class="badge badge-warning">Mañana</span>
+                        </div>
+                        <p style="color: var(--text-dark); margin-bottom: 10px;">
+                            Recuerda separar plásticos, papeles y vidrios. El recojo será mañana a las 10:00 hrs.
+                        </p>
+                        <div class="alert-time">
+                            <i class="fas fa-clock"></i> Publicado hace 5 horas
+                        </div>
+                    </div>
+
+                    <div class="alert-card low-priority">
+                        <div class="alert-header">
+                            <div class="alert-title">
+                                <i class="fas fa-truck" style="color: var(--yellow);"></i>
+                                <span>Recojo de Residuos Voluminosos</span>
+                            </div>
+                            <span class="badge badge-info">Próximamente</span>
+                        </div>
+                        <p style="color: var(--text-dark); margin-bottom: 10px;">
+                            El próximo recojo de muebles y objetos grandes será el sábado 20 de octubre.
+                        </p>
+                        <div class="alert-time">
+                            <i class="fas fa-clock"></i> Publicado hace 1 día
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-block mt-2">
+                        <i class="fas fa-history"></i> Ver Historial de Alertas
+                    </button>
+                </div>
+
+                <!-- Calendario -->
+                <div>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Octubre 2025</h3>
+                            <div class="calendar-nav">
+                                <button onclick="changeMonth(-1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button onclick="changeMonth(1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-grid">
+                            <div class="calendar-day-header">Dom</div>
+                            <div class="calendar-day-header">Lun</div>
+                            <div class="calendar-day-header">Mar</div>
+                            <div class="calendar-day-header">Mié</div>
+                            <div class="calendar-day-header">Jue</div>
+                            <div class="calendar-day-header">Vie</div>
+                            <div class="calendar-day-header">Sáb</div>
+
+                            <div class="calendar-day other-month">29</div>
+                            <div class="calendar-day other-month">30</div>
+                            <div class="calendar-day">1</div>
+                            <div class="calendar-day">2</div>
+                            <div class="calendar-day">3</div>
+                            <div class="calendar-day">4</div>
+                            <div class="calendar-day">5</div>
+
+                            <div class="calendar-day">6</div>
+                            <div class="calendar-day">7</div>
+                            <div class="calendar-day">8</div>
+                            <div class="calendar-day">9</div>
+                            <div class="calendar-day has-event">10</div>
+                            <div class="calendar-day">11</div>
+                            <div class="calendar-day">12</div>
+
+                            <div class="calendar-day">13</div>
+                            <div class="calendar-day today">14</div>
+                            <div class="calendar-day has-event">15</div>
+                            <div class="calendar-day">16</div>
+                            <div class="calendar-day">17</div>
+                            <div class="calendar-day">18</div>
+                            <div class="calendar-day">19</div>
+
+                            <div class="calendar-day has-event">20</div>
+                            <div class="calendar-day">21</div>
+                            <div class="calendar-day">22</div>
+                            <div class="calendar-day has-event">23</div>
+                            <div class="calendar-day">24</div>
+                            <div class="calendar-day">25</div>
+                            <div class="calendar-day">26</div>
+
+                            <div class="calendar-day">27</div>
+                            <div class="calendar-day">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                            <div class="calendar-day">31</div>
+                            <div class="calendar-day other-month">1</div>
+                            <div class="calendar-day other-month">2</div>
+                        </div>
+
+                        <div class="event-list">
+                            <h4 style="color: var(--dark-green); margin-bottom: 15px;">Próximos Eventos</h4>
+
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">15</span>
+                                    <span class="month">OCT</span>
+                                </div>
+                                <div class="event-info">
+                                    <h4>Recojo de Reciclables</h4>
+                                    <p><i class="fas fa-clock"></i> 10:00 AM - Plásticos, papeles y vidrios</p>
+                                </div>
+                            </div>
+
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">20</span>
+                                    <span class="month">OCT</span>
+                                </div>
+                                <div class="event-info">
+                                    <h4>Recojo de Voluminosos</h4>
+                                    <p><i class="fas fa-clock"></i> 9:00 AM - Muebles y objetos grandes</p>
+                                </div>
+                            </div>
+
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">23</span>
+                                    <span class="month">OCT</span>
+                                </div>
+                                <div class="event-info">
+                                    <h4>Jornada de Limpieza Comunitaria</h4>
+                                    <p><i class="fas fa-clock"></i> 10:00 AM - Áreas comunes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reporte de Incidencias -->
+            <div class="mt-4">
+                <h2 class="section-title">
+                    <i class="fas fa-exclamation-triangle"></i> Reportar Incidencia
+                </h2>
+
+                <div class="incident-form">
+                    <form id="incidentForm" onsubmit="handleIncidentReport(event)">
+                        <div class="form-group">
+                            <label>Tipo de Incidencia</label>
+                            <div class="incident-category">
+                                <div class="category-btn" onclick="selectCategory(this, 'basura')">
+                                    <i class="fas fa-trash"></i>
+                                    <div>Basura Acumulada</div>
+                                </div>
+                                <div class="category-btn" onclick="selectCategory(this, 'contenedor')">
+                                    <i class="fas fa-dumpster"></i>
+                                    <div>Contenedor Dañado</div>
+                                </div>
+                                <div class="category-btn" onclick="selectCategory(this, 'contaminacion')">
+                                    <i class="fas fa-smog"></i>
+                                    <div>Contaminación</div>
+                                </div>
+                                <div class="category-btn" onclick="selectCategory(this, 'vertedero')">
+                                    <i class="fas fa-dumpster-fire"></i>
+                                    <div>Vertedero Ilegal</div>
+                                </div>
+                                <div class="category-btn" onclick="selectCategory(this, 'otro')">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                    <div>Otro</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="incidentCategory" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Ubicación</label>
+                            <input type="text" id="incidentLocation" placeholder="Ej: Torre A, piso 3" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Descripción</label>
+                            <textarea id="incidentDescription" rows="4" placeholder="Describe la incidencia con el mayor detalle posible..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-camera"></i> Agregar Fotos</label>
+                            <div class="image-upload" onclick="document.getElementById('incidentImages').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Haz clic aquí o arrastra fotos para subirlas</p>
+                                <small style="color: var(--text-light);">Máximo 5 imágenes (JPG, PNG)</small>
+                            </div>
+                            <input type="file" id="incidentImages" accept="image/*" multiple style="display: none;" onchange="previewImages(event)">
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-exclamation-circle"></i> Prioridad</label>
+                            <select id="incidentPriority" required>
+                                <option value="">Selecciona la prioridad</option>
+                                <option value="baja">Baja - Puede esperar</option>
+                                <option value="media">Media - Atención en 48 horas</option>
+                                <option value="alta">Alta - Requiere atención inmediata</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-block">
+                            <i class="fas fa-paper-plane"></i> Enviar Reporte
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-leaf"></i> EcoVecinos</h4>
+                    <p>Construyendo comunidades sostenibles, un vecino a la vez.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="informate.html">Infórmate</a></li>
+                        <li><a href="participa.html">Participa</a></li>
+                        <li><a href="logros.html">Logros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@ecovecinos.com</p>
+                    <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoVecinos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu toggle
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('navList').classList.toggle('active');
+        });
+
+        // Select incident category
+        let selectedCategory = null;
+        function selectCategory(element, category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('incidentCategory').value = category;
+            selectedCategory = category;
+        }
+
+        // Preview images
+        function previewImages(event) {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            const files = event.target.files;
+            if (files.length > 5) {
+                alert('Máximo 5 imágenes permitidas');
+                return;
+            }
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle incident report
+        function handleIncidentReport(event) {
+            event.preventDefault();
+            
+            const category = document.getElementById('incidentCategory').value;
+            const location = document.getElementById('incidentLocation').value;
+            const description = document.getElementById('incidentDescription').value;
+            const priority = document.getElementById('incidentPriority').value;
+            
+            if (!category) {
+                alert('Por favor selecciona un tipo de incidencia');
+                return;
+            }
+            
+            console.log('Incident Report:', {
+                category,
+                location,
+                description,
+                priority
+            });
+            
+            // Show success notification
+            showNotification('¡Incidencia reportada exitosamente! Te notificaremos cuando sea atendida.', 'success');
+            
+            // Reset form
+            document.getElementById('incidentForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+        }
+
+        // Change month (calendar navigation)
+        function changeMonth(direction) {
+            console.log('Change month:', direction);
+            // In production, this would update the calendar
+            showNotification('Funcionalidad de calendario en desarrollo', 'info');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                z-index: 9999;
+                animation: slideInRight 0.3s ease;
+                min-width: 300px;
+                max-width: 500px;
+            `;
+            
+            const icon = type === 'success' ? 'check-circle' : 
+                        type === 'danger' ? 'exclamation-circle' : 
+                        'info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

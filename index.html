@@ -5,960 +5,286 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoVecinos - Comunidad Sostenible</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
     <style>
-        /* Reset y Variables */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-green: #22c55e;
-            --dark-green: #16a34a;
-            --light-green: #86efac;
-            --very-light-green: #dcfce7;
-            --bg-color: #f0fdf4;
-            --text-dark: #1e293b;
-            --text-light: #64748b;
-            --white: #ffffff;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
-            --border-radius: 12px;
-            --transition: all 0.3s ease;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            color: var(--white);
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: var(--shadow);
-        }
-
-        .header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        .nav-menu {
-            position: relative;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--white);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .nav-list {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        .nav-list li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            padding: 8px 15px;
-            border-radius: 8px;
-        }
-
-        .nav-list li a:hover,
-        .nav-list li a.active {
-            background-color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Hero Section */
         .hero {
             background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
             color: var(--white);
-            padding: 60px 0;
+            padding: 80px 0;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .hero-content h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
             animation: fadeInDown 0.8s ease;
         }
 
-        .hero-content p {
-            font-size: 1.2rem;
+        .hero p {
+            font-size: 1.3rem;
             margin-bottom: 30px;
             opacity: 0.95;
             animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease;
         }
 
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
-            margin-top: 40px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
         }
 
-        .stat-card {
+        .hero-stat-card {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             padding: 25px;
             border-radius: var(--border-radius);
             transition: var(--transition);
-            animation: fadeInUp 1s ease;
         }
 
-        .stat-card:hover {
+        .hero-stat-card:hover {
             transform: translateY(-5px);
             background: rgba(255, 255, 255, 0.25);
         }
 
-        .stat-card i {
+        .hero-stat-card i {
             font-size: 2.5rem;
             margin-bottom: 10px;
         }
 
-        .stat-card h3 {
+        .hero-stat-card h3 {
             font-size: 2rem;
             margin: 10px 0;
         }
 
-        /* Buttons */
-        .btn-primary,
-        .btn-secondary {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+        .features {
+            padding: 80px 0;
         }
 
-        .btn-primary {
-            background: var(--white);
-            color: var(--primary-green);
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-green);
-            color: var(--white);
-        }
-
-        /* Sections */
-        section {
-            padding: 60px 0;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: var(--dark-green);
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Activities Section */
-        .activity-form-card {
-            background: var(--white);
-            padding: 25px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            margin-bottom: 30px;
-        }
-
-        .activity-form-card h3 {
-            color: var(--dark-green);
-            margin-bottom: 15px;
-        }
-
-        #activityForm textarea {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid var(--light-green);
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            font-family: inherit;
-            resize: vertical;
-            transition: var(--transition);
-        }
-
-        #activityForm textarea:focus {
-            outline: none;
-            border-color: var(--primary-green);
-        }
-
-        .form-actions {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        #imagePreview {
-            margin-top: 15px;
-        }
-
-        #imagePreview img {
-            max-width: 100%;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .activities-feed {
+        .features-grid {
             display: grid;
-            gap: 20px;
-        }
-
-        .activity-card {
-            background: var(--white);
-            padding: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            animation: fadeIn 0.5s ease;
-        }
-
-        .activity-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .activity-header img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 3px solid var(--light-green);
-        }
-
-        .activity-user h4 {
-            color: var(--dark-green);
-            font-size: 1.1rem;
-        }
-
-        .activity-user p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        .activity-content {
-            margin: 15px 0;
-        }
-
-        .activity-content img {
-            width: 100%;
-            border-radius: var(--border-radius);
-            margin-top: 10px;
-        }
-
-        .activity-actions {
-            display: flex;
-            gap: 20px;
-            padding-top: 15px;
-            border-top: 1px solid var(--very-light-green);
-        }
-
-        .activity-actions button {
-            background: none;
-            border: none;
-            color: var(--text-light);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .activity-actions button:hover {
-            color: var(--primary-green);
-        }
-
-        .activity-actions button.liked {
-            color: var(--primary-green);
-        }
-
-        .points-badge {
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            color: var(--white);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Ranking Section */
-        .ranking-grid {
-            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
-        .top-three {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            align-items: end;
-        }
-
-        .podium-item {
+        .feature-card {
             background: var(--white);
-            padding: 25px;
+            padding: 35px;
             border-radius: var(--border-radius);
-            text-align: center;
             box-shadow: var(--shadow);
+            text-align: center;
             transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-dark);
         }
 
-        .podium-item:hover {
+        .feature-card:hover {
             transform: translateY(-10px);
             box-shadow: var(--shadow-lg);
         }
 
-        .podium-item.first {
-            order: 2;
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: var(--very-light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--primary-green);
+            color: var(--white);
             transform: scale(1.1);
         }
 
-        .podium-item.second {
-            order: 1;
-        }
-
-        .podium-item.third {
-            order: 3;
-        }
-
-        .podium-item .avatar {
-            position: relative;
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 15px;
-        }
-
-        .podium-item .avatar img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px solid var(--light-green);
-        }
-
-        .podium-item.first .avatar img {
-            border-color: #fbbf24;
-        }
-
-        .podium-item.second .avatar img {
-            border-color: #94a3b8;
-        }
-
-        .podium-item.third .avatar img {
-            border-color: #cd7f32;
-        }
-
-        .position {
-            position: absolute;
-            bottom: -5px;
-            right: -5px;
-            background: var(--primary-green);
-            color: var(--white);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            border: 3px solid var(--white);
-        }
-
-        .crown {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #fbbf24;
-            font-size: 1.5rem;
-        }
-
-        .podium-item h4 {
+        .feature-card h3 {
             color: var(--dark-green);
-            margin-bottom: 5px;
-        }
-
-        .points {
-            color: var(--primary-green);
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .badges {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .badges i {
+            margin-bottom: 15px;
             font-size: 1.5rem;
         }
 
-        .badge-gold {
-            color: #fbbf24;
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
         }
 
-        .badge-silver {
-            color: #94a3b8;
-        }
-
-        .badge-bronze {
-            color: #cd7f32;
-        }
-
-        .badge-special {
-            color: #f59e0b;
-        }
-
-        .ranking-list {
-            display: grid;
-            gap: 15px;
-        }
-
-        .ranking-item {
-            background: var(--white);
-            padding: 15px;
-            border-radius: var(--border-radius);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .ranking-item:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .ranking-item .rank {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-green);
-            min-width: 40px;
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+            padding: 60px 0;
             text-align: center;
         }
 
-        .ranking-item img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 3px solid var(--light-green);
-        }
-
-        .user-info {
-            flex: 1;
-        }
-
-        .user-info h4 {
-            color: var(--dark-green);
-            margin-bottom: 3px;
-        }
-
-        .user-info p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        .user-badges i {
-            color: var(--primary-green);
-            font-size: 1.3rem;
-        }
-
-        /* Badges Section */
-        .badges-section {
-            margin-top: 50px;
-        }
-
-        .badges-section h3 {
-            color: var(--dark-green);
+        .cta-section h2 {
+            font-size: 2.5rem;
             margin-bottom: 20px;
         }
 
-        .badges-grid {
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--very-light-green);
+        }
+
+        .steps {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
         }
 
-        .badge-card {
+        .step {
             background: var(--white);
-            padding: 25px;
+            padding: 30px;
             border-radius: var(--border-radius);
-            text-align: center;
             box-shadow: var(--shadow);
-            transition: var(--transition);
+            position: relative;
+            text-align: center;
         }
 
-        .badge-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid var(--white);
         }
 
-        .badge-icon {
+        .step i {
             font-size: 3rem;
             color: var(--primary-green);
-            margin-bottom: 15px;
+            margin: 20px 0;
         }
 
-        .badge-card h4 {
+        .step h3 {
             color: var(--dark-green);
             margin-bottom: 10px;
         }
 
-        .badge-card p {
-            color: var(--text-light);
-            font-size: 0.9rem;
+        .testimonials {
+            padding: 80px 0;
         }
 
-        /* Profile Section */
-        .profile-card {
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial {
             background: var(--white);
+            padding: 30px;
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
-            overflow: hidden;
         }
 
-        .profile-header {
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            color: var(--white);
-            padding: 40px;
+        .testimonial-header {
             display: flex;
             align-items: center;
-            gap: 30px;
-        }
-
-        .profile-header img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 5px solid var(--white);
-        }
-
-        .profile-info h3 {
-            font-size: 2rem;
-            margin-bottom: 5px;
-        }
-
-        .profile-stats {
-            display: flex;
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .profile-stats .stat {
-            text-align: center;
-        }
-
-        .profile-stats strong {
-            display: block;
-            font-size: 1.8rem;
-        }
-
-        .profile-stats span {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .profile-achievements {
-            padding: 30px;
-        }
-
-        .profile-achievements h4 {
-            color: var(--dark-green);
+            gap: 15px;
             margin-bottom: 20px;
-            font-size: 1.3rem;
         }
 
-        .achievements-list {
-            display: grid;
-            gap: 15px;
-        }
-
-        .achievement-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 15px;
-            background: var(--very-light-green);
-            border-radius: var(--border-radius);
-            transition: var(--transition);
-        }
-
-        .achievement-item:hover {
-            background: var(--light-green);
-        }
-
-        .achievement-item > i {
-            font-size: 2rem;
-            color: var(--primary-green);
-        }
-
-        .achievement-item > div {
-            flex: 1;
-        }
-
-        .achievement-item h5 {
-            color: var(--dark-green);
-            margin-bottom: 5px;
-        }
-
-        .achievement-item p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        .achievement-item .date {
-            font-size: 0.8rem;
-            color: var(--text-light);
-        }
-
-        .points-earned {
-            background: var(--primary-green);
-            color: var(--white);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        .profile-actions {
-            padding: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            border-top: 1px solid var(--very-light-green);
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--dark-green);
-            color: var(--white);
-            padding: 40px 0 20px;
-            margin-top: 60px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .footer-section h4 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 8px;
-        }
-
-        .footer-section a {
-            color: var(--white);
-            text-decoration: none;
-            opacity: 0.8;
-            transition: var(--transition);
-        }
-
-        .footer-section a:hover {
-            opacity: 1;
-        }
-
-        .footer-section p {
-            opacity: 0.8;
-            margin-bottom: 8px;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            opacity: 0.7;
-        }
-
-        /* Floating Action Button */
-        .fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
+        .testimonial-avatar {
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            color: var(--white);
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: var(--shadow-lg);
-            transition: var(--transition);
-            z-index: 999;
+            border: 3px solid var(--primary-green);
         }
 
-        .fab:hover {
-            transform: scale(1.1) rotate(90deg);
+        .testimonial-info h4 {
+            color: var(--dark-green);
+            margin-bottom: 3px;
         }
 
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .testimonial-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
         }
 
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .testimonial-text {
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-style: italic;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .rating {
+            color: #fbbf24;
+            margin-top: 15px;
         }
 
-        @keyframes slideInRight {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes slideOutRight {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-        }
-        
-        @keyframes heartBeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-            25% {
-                transform: scale(1.3);
-            }
-            50% {
-                transform: scale(1.1);
-            }
-        }
-        
-        .notification {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-        }
-
-        /* Responsive Design */
         @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
+            .hero h1 {
+                font-size: 2rem;
             }
 
-            .nav-list {
-                position: absolute;
-                top: 60px;
-                right: 0;
-                background: var(--dark-green);
-                flex-direction: column;
-                width: 200px;
-                padding: 20px;
-                border-radius: 0 0 0 var(--border-radius);
-                box-shadow: var(--shadow-lg);
-                transform: translateX(100%);
-                transition: var(--transition);
+            .hero p {
+                font-size: 1.1rem;
             }
 
-            .nav-list.active {
-                transform: translateX(0);
-            }
-
-            .hero-content h1 {
-                font-size: 1.8rem;
-            }
-
-            .hero-content p {
-                font-size: 1rem;
-            }
-
-            .hero-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .top-three {
-                grid-template-columns: 1fr;
-            }
-
-            .podium-item.first {
-                order: 1;
-                transform: scale(1);
-            }
-
-            .podium-item.second {
-                order: 2;
-            }
-
-            .podium-item.third {
-                order: 3;
-            }
-
-            .profile-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .profile-stats {
-                justify-content: center;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .badges-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-actions {
-                flex-direction: column;
-            }
-
-            .profile-actions {
-                flex-direction: column;
-            }
-
-            .fab {
-                bottom: 20px;
-                right: 20px;
-                width: 50px;
-                height: 50px;
-                font-size: 1.2rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 15px;
-            }
-
-            .hero {
+            .features {
                 padding: 40px 0;
             }
 
-            section {
+            .how-it-works,
+            .testimonials {
                 padding: 40px 0;
             }
 
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .logo i {
-                font-size: 1.5rem;
-            }
-
-            .achievement-item {
+            .hero-buttons {
                 flex-direction: column;
-                text-align: center;
-            }
-
-            .ranking-item {
-                flex-wrap: wrap;
-                justify-content: center;
-                text-align: center;
-            }
-
-            .notification {
-                right: 10px;
-                left: 10px;
-                text-align: center;
-                justify-content: center;
             }
         }
     </style>
@@ -967,273 +293,274 @@
     <!-- Header -->
     <header class="header">
         <div class="container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>EcoVecinos</span>
-            </div>
+            </a>
             <nav class="nav-menu">
                 <button class="menu-toggle" id="menuToggle">
                     <i class="fas fa-bars"></i>
                 </button>
                 <ul class="nav-list" id="navList">
-                    <li><a href="#inicio" class="active">Inicio</a></li>
-                    <li><a href="#actividades">Actividades</a></li>
-                    <li><a href="#ranking">Ranking</a></li>
-                    <li><a href="#perfil">Mi Perfil</a></li>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="informate.html"><i class="fas fa-info-circle"></i> Infórmate</a></li>
+                    <li><a href="participa.html"><i class="fas fa-users"></i> Participa</a></li>
+                    <li><a href="logros.html"><i class="fas fa-trophy"></i> Logros</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Mi Perfil</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero" id="inicio">
+    <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>¡Juntos por un Condominio más Verde!</h1>
-                <p>Participa, recicla y gana puntos. Construyamos una comunidad sostenible.</p>
-                <button class="btn-primary" onclick="scrollToSection('actividades')">
-                    <i class="fas fa-recycle"></i> Comenzar
-                </button>
+                <h1><i class="fas fa-leaf"></i> ¡Juntos por un Condominio más Verde!</h1>
+                <p>Participa, recicla y gana puntos. Construyamos una comunidad sostenible juntos.</p>
+                <div class="hero-buttons">
+                    <a href="registro.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">
+                        <i class="fas fa-user-plus"></i> Comenzar Ahora
+                    </a>
+                    <a href="#como-funciona" class="btn btn-secondary" style="background: var(--white); color: var(--primary-green); font-size: 1.1rem; padding: 15px 40px;">
+                        <i class="fas fa-play-circle"></i> Cómo Funciona
+                    </a>
+                </div>
             </div>
+
             <div class="hero-stats">
-                <div class="stat-card">
+                <div class="hero-stat-card">
                     <i class="fas fa-users"></i>
                     <h3>156</h3>
                     <p>Vecinos Activos</p>
                 </div>
-                <div class="stat-card">
-                    <i class="fas fa-trash-alt"></i>
+                <div class="hero-stat-card">
+                    <i class="fas fa-recycle"></i>
                     <h3>2,340 kg</h3>
-                    <p>Reciclados este mes</p>
+                    <p>Reciclados este Mes</p>
                 </div>
-                <div class="stat-card">
+                <div class="hero-stat-card">
                     <i class="fas fa-trophy"></i>
                     <h3>89</h3>
                     <p>Insignias Ganadas</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Actividades Recientes -->
-    <section class="activities" id="actividades">
-        <div class="container">
-            <h2 class="section-title">
-                <i class="fas fa-newspaper"></i> Actividades Recientes
-            </h2>
-            
-            <!-- Formulario para nueva actividad -->
-            <div class="activity-form-card">
-                <h3>Compartir Nueva Actividad</h3>
-                <form id="activityForm">
-                    <textarea id="activityText" placeholder="¿Qué acción sostenible realizaste hoy?" rows="3"></textarea>
-                    <div class="form-actions">
-                        <label for="activityImage" class="btn-secondary">
-                            <i class="fas fa-camera"></i> Foto
-                        </label>
-                        <input type="file" id="activityImage" accept="image/*" style="display: none;">
-                        <button type="submit" class="btn-primary">
-                            <i class="fas fa-paper-plane"></i> Publicar
-                        </button>
-                    </div>
-                    <div id="imagePreview"></div>
-                </form>
-            </div>
-
-            <!-- Feed de actividades -->
-            <div class="activities-feed" id="activitiesFeed">
-                <!-- Las actividades se cargarán dinámicamente -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Ranking y Gamificación -->
-    <section class="ranking" id="ranking">
-        <div class="container">
-            <h2 class="section-title">
-                <i class="fas fa-medal"></i> Ranking de Vecinos
-            </h2>
-            
-            <div class="ranking-grid">
-                <!-- Top 3 -->
-                <div class="top-three">
-                    <div class="podium-item second">
-                        <div class="avatar">
-                            <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=4ade80&color=fff" alt="Maria Lopez">
-                            <span class="position">2</span>
-                        </div>
-                        <h4>María López</h4>
-                        <p class="points">850 pts</p>
-                        <div class="badges">
-                            <i class="fas fa-medal badge-silver"></i>
-                        </div>
-                    </div>
-                    
-                    <div class="podium-item first">
-                        <div class="avatar">
-                            <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&background=22c55e&color=fff" alt="Carlos Ruiz">
-                            <span class="position">1</span>
-                            <i class="fas fa-crown crown"></i>
-                        </div>
-                        <h4>Carlos Ruiz</h4>
-                        <p class="points">1,240 pts</p>
-                        <div class="badges">
-                            <i class="fas fa-medal badge-gold"></i>
-                            <i class="fas fa-star badge-special"></i>
-                        </div>
-                    </div>
-                    
-                    <div class="podium-item third">
-                        <div class="avatar">
-                            <img src="https://ui-avatars.com/api/?name=Ana+Torres&background=86efac&color=fff" alt="Ana Torres">
-                            <span class="position">3</span>
-                        </div>
-                        <h4>Ana Torres</h4>
-                        <p class="points">720 pts</p>
-                        <div class="badges">
-                            <i class="fas fa-medal badge-bronze"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lista del resto -->
-                <div class="ranking-list">
-                    <div class="ranking-item">
-                        <span class="rank">4</span>
-                        <img src="https://ui-avatars.com/api/?name=Pedro+Gomez&background=bbf7d0&color=333" alt="Pedro Gomez">
-                        <div class="user-info">
-                            <h4>Pedro Gómez</h4>
-                            <p>680 puntos</p>
-                        </div>
-                        <div class="user-badges">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">5</span>
-                        <img src="https://ui-avatars.com/api/?name=Laura+Silva&background=bbf7d0&color=333" alt="Laura Silva">
-                        <div class="user-info">
-                            <h4>Laura Silva</h4>
-                            <p>620 puntos</p>
-                        </div>
-                        <div class="user-badges">
-                            <i class="fas fa-recycle"></i>
-                        </div>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">6</span>
-                        <img src="https://ui-avatars.com/api/?name=Jose+Martinez&background=bbf7d0&color=333" alt="Jose Martinez">
-                        <div class="user-info">
-                            <h4>José Martínez</h4>
-                            <p>580 puntos</p>
-                        </div>
-                        <div class="user-badges">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Insignias Disponibles -->
-            <div class="badges-section">
-                <h3>Insignias Disponibles</h3>
-                <div class="badges-grid">
-                    <div class="badge-card">
-                        <i class="fas fa-recycle badge-icon"></i>
-                        <h4>Reciclador Pro</h4>
-                        <p>Separa correctamente 50 veces</p>
-                    </div>
-                    <div class="badge-card">
-                        <i class="fas fa-leaf badge-icon"></i>
-                        <h4>Eco Guerrero</h4>
-                        <p>Participa en 10 campañas</p>
-                    </div>
-                    <div class="badge-card">
-                        <i class="fas fa-users badge-icon"></i>
-                        <h4>Líder Comunitario</h4>
-                        <p>Invita a 5 vecinos</p>
-                    </div>
-                    <div class="badge-card">
-                        <i class="fas fa-seedling badge-icon"></i>
-                        <h4>Guardián Verde</h4>
-                        <p>30 días consecutivos activo</p>
-                    </div>
+                <div class="hero-stat-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>45</h3>
+                    <p>Árboles Equivalentes</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Perfil del Usuario -->
-    <section class="profile" id="perfil">
+    <!-- Features Section -->
+    <section class="features">
         <div class="container">
-            <h2 class="section-title">
-                <i class="fas fa-user-circle"></i> Mi Perfil
+            <h2 class="section-title text-center" style="justify-content: center; font-size: 2.5rem; margin-bottom: 50px;">
+                <i class="fas fa-star"></i> Funcionalidades de la Plataforma
             </h2>
-            
-            <div class="profile-card">
-                <div class="profile-header">
-                    <img src="https://ui-avatars.com/api/?name=Tu+Nombre&background=22c55e&color=fff&size=120" alt="Tu Perfil">
-                    <div class="profile-info">
-                        <h3>Tu Nombre</h3>
-                        <p>Depto. 101 - Torre A</p>
-                        <div class="profile-stats">
-                            <div class="stat">
-                                <strong>420</strong>
-                                <span>Puntos</span>
-                            </div>
-                            <div class="stat">
-                                <strong>12</strong>
-                                <span>Insignias</span>
-                            </div>
-                            <div class="stat">
-                                <strong>45</strong>
-                                <span>Actividades</span>
-                            </div>
+
+            <div class="features-grid">
+                <a href="registro.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Registro Fácil</h3>
+                    <p>Crea tu cuenta en segundos y comienza a participar en la comunidad sostenible.</p>
+                </a>
+
+                <a href="informate.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Alertas y Calendario</h3>
+                    <p>Recibe notificaciones de horarios de recojo y eventos de limpieza comunitaria.</p>
+                </a>
+
+                <a href="participa.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Comparte Actividades</h3>
+                    <p>Publica fotos de tus avances en reciclaje y gana puntos por cada acción.</p>
+                </a>
+
+                <a href="participa.html#canje" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Canje de Premios</h3>
+                    <p>Intercambia tus puntos por premios ecológicos y recompensas exclusivas.</p>
+                </a>
+
+                <a href="logros.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Dashboard de Impacto</h3>
+                    <p>Visualiza el impacto ambiental colectivo de toda la comunidad.</p>
+                </a>
+
+                <a href="logros.html#ranking" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Rankings y Logros</h3>
+                    <p>Compite amistosamente con tus vecinos y desbloquea insignias especiales.</p>
+                </a>
+
+                <a href="informate.html#incidencias" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Reporte de Incidencias</h3>
+                    <p>Informa problemas de gestión de residuos con fotos y ubicación.</p>
+                </a>
+
+                <a href="participa.html#campañas" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Campañas Ecológicas</h3>
+                    <p>Únete a desafíos comunitarios y gana puntos extras por participar.</p>
+                </a>
+
+                <a href="perfil.html" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Perfil Personalizado</h3>
+                    <p>Gestiona tus datos, configuración y opciones de accesibilidad.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title text-center" style="justify-content: center; font-size: 2.5rem;">
+                <i class="fas fa-lightbulb"></i> ¿Cómo Funciona?
+            </h2>
+            <p class="text-center" style="color: var(--text-light); font-size: 1.2rem; margin-bottom: 20px;">
+                Participa en 4 sencillos pasos y comienza a hacer la diferencia
+            </p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Regístrate</h3>
+                    <p>Crea tu cuenta con tu correo y datos del departamento. ¡Es gratis!</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-recycle"></i>
+                    <h3>Recicla</h3>
+                    <p>Separa correctamente tus residuos siguiendo las guías de la app.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-camera"></i>
+                    <h3>Comparte</h3>
+                    <p>Sube fotos de tus actividades ecológicas y gana puntos.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-trophy"></i>
+                    <h3>Gana Premios</h3>
+                    <p>Canjea tus puntos por recompensas y desbloquea insignias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title text-center" style="justify-content: center; font-size: 2.5rem;">
+                <i class="fas fa-comments"></i> Lo que Dicen Nuestros Vecinos
+            </h2>
+
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&background=22c55e&color=fff" alt="Carlos Ruiz" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Carlos Ruiz</h4>
+                            <p>Depto. 305 - Torre A</p>
                         </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "EcoVecinos transformó completamente nuestra forma de reciclar. La gamificación hace que sea divertido y motivador. ¡Ya llevo 1,240 puntos!"
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
                     </div>
                 </div>
 
-                <div class="profile-achievements">
-                    <h4>Mis Logros Recientes</h4>
-                    <div class="achievements-list">
-                        <div class="achievement-item">
-                            <i class="fas fa-trophy"></i>
-                            <div>
-                                <h5>¡Primer Reciclaje!</h5>
-                                <p>Completaste tu primera separación de residuos</p>
-                                <span class="date">Hace 2 días</span>
-                            </div>
-                            <span class="points-earned">+50 pts</span>
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=4ade80&color=fff" alt="Maria Lopez" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>María López</h4>
+                            <p>Depto. 203 - Torre B</p>
                         </div>
-                        <div class="achievement-item">
-                            <i class="fas fa-camera"></i>
-                            <div>
-                                <h5>Compartiste tu Progreso</h5>
-                                <p>Publicaste una foto de tu contenedor verde</p>
-                                <span class="date">Hace 5 días</span>
-                            </div>
-                            <span class="points-earned">+30 pts</span>
-                        </div>
-                        <div class="achievement-item">
-                            <i class="fas fa-heart"></i>
-                            <div>
-                                <h5>Apoyo Comunitario</h5>
-                                <p>Recibiste 10 likes en tus publicaciones</p>
-                                <span class="date">Hace 1 semana</span>
-                            </div>
-                            <span class="points-earned">+20 pts</span>
-                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Me encanta ver el impacto colectivo que estamos generando. Las alertas de recojo son súper útiles y nunca me pierdo una fecha."
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
                     </div>
                 </div>
 
-                <div class="profile-actions">
-                    <button class="btn-secondary">
-                        <i class="fas fa-cog"></i> Configuración
-                    </button>
-                    <button class="btn-primary">
-                        <i class="fas fa-share-alt"></i> Invitar Vecinos
-                    </button>
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <img src="https://ui-avatars.com/api/?name=Ana+Torres&background=86efac&color=fff" alt="Ana Torres" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Ana Torres</h4>
+                            <p>Depto. 102 - Torre C</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Las campañas ecológicas nos han unido como comunidad. Todos nos motivamos mutuamente y los premios son geniales."
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2><i class="fas fa-hands-helping"></i> ¿Listo para Hacer la Diferencia?</h2>
+            <p>Únete a nuestra comunidad de vecinos comprometidos con el medio ambiente</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="registro.html" class="btn" style="background: var(--white); color: var(--primary-green); font-size: 1.1rem; padding: 15px 40px;">
+                    <i class="fas fa-rocket"></i> Crear Cuenta Gratis
+                </a>
+                <a href="informate.html" class="btn btn-secondary" style="background: transparent; border-color: var(--white); font-size: 1.1rem; padding: 15px 40px;">
+                    <i class="fas fa-info-circle"></i> Más Información
+                </a>
             </div>
         </div>
     </section>
@@ -1245,328 +572,133 @@
                 <div class="footer-section">
                     <h4><i class="fas fa-leaf"></i> EcoVecinos</h4>
                     <p>Construyendo comunidades sostenibles, un vecino a la vez.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="color: var(--white); font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--white); font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--white); font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--white); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
                 </div>
                 <div class="footer-section">
-                    <h4>Enlaces</h4>
+                    <h4>Navegación</h4>
                     <ul>
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#actividades">Actividades</a></li>
-                        <li><a href="#ranking">Ranking</a></li>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="informate.html">Infórmate</a></li>
+                        <li><a href="participa.html">Participa</a></li>
+                        <li><a href="logros.html">Logros</a></li>
+                        <li><a href="perfil.html">Mi Perfil</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Guía de Reciclaje</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Contacto</h4>
                     <p><i class="fas fa-envelope"></i> info@ecovecinos.com</p>
                     <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Santiago, Chile</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 EcoVecinos. Todos los derechos reservados.</p>
+                <p>&copy; 2025 EcoVecinos. Todos los derechos reservados. Hecho con <i class="fas fa-heart" style="color: #ef4444;"></i> por una comunidad sostenible.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Botón flotante para nueva actividad -->
-    <button class="fab" onclick="scrollToSection('actividades')">
+    <!-- Floating Action Button -->
+    <a href="registro.html" class="btn" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-lg); z-index: 999;">
         <i class="fas fa-plus"></i>
-    </button>
+    </a>
 
     <script>
-        // Datos de ejemplo para actividades
-        const sampleActivities = [
-            {
-                id: 1,
-                user: "Carlos Ruiz",
-                avatar: "https://ui-avatars.com/api/?name=Carlos+Ruiz&background=22c55e&color=fff",
-                time: "Hace 2 horas",
-                content: "¡Hoy separé correctamente todos los residuos de mi departamento! Plástico, papel y orgánicos en sus respectivos contenedores. 🌱",
-                image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop",
-                likes: 24,
-                comments: 5,
-                points: 50
-            },
-            {
-                id: 2,
-                user: "María López",
-                avatar: "https://ui-avatars.com/api/?name=Maria+Lopez&background=4ade80&color=fff",
-                time: "Hace 5 horas",
-                content: "Organicé una jornada de limpieza en el área común. ¡Gracias a todos los que participaron! Juntos recolectamos 15 kg de reciclables.",
-                image: "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=600&h=400&fit=crop",
-                likes: 42,
-                comments: 12,
-                points: 100
-            },
-            {
-                id: 3,
-                user: "Ana Torres",
-                avatar: "https://ui-avatars.com/api/?name=Ana+Torres&background=86efac&color=fff",
-                time: "Hace 1 día",
-                content: "Comencé mi propio compost en el balcón. ¡Es más fácil de lo que pensaba! Les comparto el proceso.",
-                image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop",
-                likes: 31,
-                comments: 8,
-                points: 75
-            }
-        ];
-
-        // Inicialización
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeApp();
+        // Menu toggle
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('navList').classList.toggle('active');
         });
 
-        function initializeApp() {
-            loadActivities();
-            setupEventListeners();
-            setupSmoothScroll();
-        }
-
-        // Configurar event listeners
-        function setupEventListeners() {
-            const menuToggle = document.getElementById('menuToggle');
-            const navList = document.getElementById('navList');
-            
-            if (menuToggle) {
-                menuToggle.addEventListener('click', () => {
-                    navList.classList.toggle('active');
-                });
-            }
-            
-            const navLinks = document.querySelectorAll('.nav-list a');
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    navList.classList.remove('active');
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    link.classList.add('active');
-                });
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navList').classList.remove('active');
             });
-            
-            const activityForm = document.getElementById('activityForm');
-            if (activityForm) {
-                activityForm.addEventListener('submit', handleActivitySubmit);
-            }
-            
-            const imageInput = document.getElementById('activityImage');
-            if (imageInput) {
-                imageInput.addEventListener('change', handleImagePreview);
-            }
-        }
+        });
 
-        // Cargar actividades en el feed
-        function loadActivities() {
-            const feed = document.getElementById('activitiesFeed');
-            if (!feed) return;
-            
-            feed.innerHTML = '';
-            
-            sampleActivities.forEach(activity => {
-                const activityCard = createActivityCard(activity);
-                feed.appendChild(activityCard);
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
-        }
+        });
 
-        // Crear tarjeta de actividad
-        function createActivityCard(activity) {
-            const card = document.createElement('div');
-            card.className = 'activity-card';
-            card.innerHTML = `
-                <div class="activity-header">
-                    <img src="${activity.avatar}" alt="${activity.user}">
-                    <div class="activity-user">
-                        <h4>${activity.user}</h4>
-                        <p>${activity.time}</p>
-                    </div>
-                    <span class="points-badge">
-                        <i class="fas fa-star"></i> +${activity.points} pts
-                    </span>
-                </div>
-                <div class="activity-content">
-                    <p>${activity.content}</p>
-                    ${activity.image ? `<img src="${activity.image}" alt="Actividad">` : ''}
-                </div>
-                <div class="activity-actions">
-                    <button class="like-btn" data-id="${activity.id}">
-                        <i class="fas fa-heart"></i>
-                        <span>${activity.likes}</span>
-                    </button>
-                    <button class="comment-btn">
-                        <i class="fas fa-comment"></i>
-                        <span>${activity.comments}</span>
-                    </button>
-                    <button class="share-btn">
-                        <i class="fas fa-share"></i>
-                        Compartir
-                    </button>
-                </div>
-            `;
-            
-            const likeBtn = card.querySelector('.like-btn');
-            likeBtn.addEventListener('click', function() {
-                handleLike(this, activity.id);
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
             });
-            
-            return card;
+        }, observerOptions);
+
+        // Observe feature cards
+        document.querySelectorAll('.feature-card, .step, .testimonial').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
         }
 
-        // Manejar like
-        function handleLike(button, activityId) {
-            const isLiked = button.classList.contains('liked');
-            const likesSpan = button.querySelector('span');
-            let currentLikes = parseInt(likesSpan.textContent);
-            
-            if (isLiked) {
-                button.classList.remove('liked');
-                likesSpan.textContent = currentLikes - 1;
-            } else {
-                button.classList.add('liked');
-                likesSpan.textContent = currentLikes + 1;
-                
-                const heart = button.querySelector('i');
-                heart.style.animation = 'none';
-                setTimeout(() => {
-                    heart.style.animation = 'heartBeat 0.5s ease';
-                }, 10);
-            }
-        }
-
-        // Manejar envío de nueva actividad
-        function handleActivitySubmit(e) {
-            e.preventDefault();
-            
-            const textArea = document.getElementById('activityText');
-            const text = textArea.value.trim();
-            
-            if (!text) {
-                alert('Por favor escribe algo sobre tu actividad');
-                return;
-            }
-            
-            const imagePreview = document.getElementById('imagePreview');
-            const imageUrl = imagePreview.querySelector('img')?.src || null;
-            
-            const newActivity = {
-                id: Date.now(),
-                user: "Tu Nombre",
-                avatar: "https://ui-avatars.com/api/?name=Tu+Nombre&background=22c55e&color=fff",
-                time: "Ahora mismo",
-                content: text,
-                image: imageUrl,
-                likes: 0,
-                comments: 0,
-                points: 30
-            };
-            
-            const feed = document.getElementById('activitiesFeed');
-            const newCard = createActivityCard(newActivity);
-            feed.insertBefore(newCard, feed.firstChild);
-            
-            textArea.value = '';
-            imagePreview.innerHTML = '';
-            
-            showNotification('¡Actividad publicada! +30 puntos', 'success');
-            updateStats();
-        }
-
-        // Preview de imagen
-        function handleImagePreview(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const preview = document.getElementById('imagePreview');
-                preview.innerHTML = `
-                    <img src="${event.target.result}" alt="Preview">
-                    <button type="button" class="btn-secondary" onclick="clearImagePreview()" style="margin-top: 10px;">
-                        <i class="fas fa-times"></i> Quitar imagen
-                    </button>
-                `;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // Limpiar preview de imagen
-        function clearImagePreview() {
-            document.getElementById('imagePreview').innerHTML = '';
-            document.getElementById('activityImage').value = '';
-        }
-
-        // Smooth scroll
-        function setupSmoothScroll() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
+        // Trigger counter animation when stats are visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const h3 = entry.target.querySelector('h3');
+                    const value = parseInt(h3.textContent.replace(/\D/g, ''));
+                    if (value) {
+                        h3.textContent = '0';
+                        animateCounter(h3, value);
                     }
-                });
+                    statsObserver.unobserve(entry.target);
+                }
             });
-        }
+        }, { threshold: 0.5 });
 
-        // Función auxiliar para scroll
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
-
-        // Mostrar notificación
-        function showNotification(message, type = 'info') {
-            const notification = document.createElement('div');
-            notification.className = `notification notification-${type}`;
-            notification.style.cssText = `
-                position: fixed;
-                top: 80px;
-                right: 20px;
-                background: ${type === 'success' ? '#22c55e' : '#3b82f6'};
-                color: white;
-                padding: 15px 25px;
-                border-radius: 12px;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-                z-index: 9999;
-                animation: slideInRight 0.3s ease;
-            `;
-            notification.innerHTML = `
-                <i class="fas fa-check-circle"></i> ${message}
-            `;
-            
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                notification.style.animation = 'slideOutRight 0.3s ease';
-                setTimeout(() => {
-                    notification.remove();
-                }, 300);
-            }, 3000);
-        }
-
-        // Actualizar estadísticas
-        function updateStats() {
-            const statsCards = document.querySelectorAll('.stat-card h3');
-            if (statsCards.length >= 3) {
-                const currentActivities = parseInt(statsCards[0].textContent);
-                statsCards[0].textContent = currentActivities + 1;
-            }
-        }
-
-        // Detectar scroll para efectos
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            const hero = document.querySelector('.hero');
-            if (hero && currentScroll < hero.offsetHeight) {
-                hero.style.transform = `translateY(${currentScroll * 0.5}px)`;
-            }
-            
-            lastScroll = currentScroll;
+        document.querySelectorAll('.hero-stat-card').forEach(card => {
+            statsObserver.observe(card);
         });
     </script>
 </body>
