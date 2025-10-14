@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            min-height: 100vh;
+        }
+
         .auth-container {
             min-height: 100vh;
             display: flex;
@@ -14,6 +21,7 @@
             justify-content: center;
             background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
             padding: 20px;
+            position: relative;
         }
 
         .auth-box {
@@ -155,7 +163,7 @@
         }
 
         .back-home {
-            position: absolute;
+            position: fixed;
             top: 20px;
             left: 20px;
             color: var(--white);
@@ -167,6 +175,7 @@
             background: rgba(255, 255, 255, 0.2);
             border-radius: 25px;
             transition: var(--transition);
+            z-index: 100;
         }
 
         .back-home:hover {
@@ -192,8 +201,18 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+                background-attachment: fixed;
+            }
+
+            .auth-container {
+                padding: 70px 15px 15px 15px;
+            }
+
             .auth-box {
-                margin: 20px 0;
+                margin: 0;
+                width: 100%;
             }
 
             .auth-header h2 {
@@ -225,13 +244,16 @@
 
         @media (max-width: 480px) {
             .back-home {
-                position: static;
-                margin: 10px;
-                display: inline-flex;
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
             }
 
             .auth-container {
-                padding: 10px;
+                padding: 80px 10px 10px 10px;
+                align-items: flex-start;
             }
 
             .auth-header {
