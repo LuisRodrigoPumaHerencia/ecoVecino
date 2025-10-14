@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>Participa - EcoVecinos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -311,11 +311,42 @@
             }
 
             .points-display {
-                font-size: 2.5rem;
+                font-size: 2rem;
             }
 
             .rewards-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .badges-earned {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .campaign-banner {
+                height: 150px;
+            }
+
+            .campaign-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .activity-header {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .points-display {
+                font-size: 1.8rem;
+            }
+
+            .badges-earned {
+                grid-template-columns: 1fr;
+            }
+
+            .campaign-banner-content h3 {
+                font-size: 1.2rem;
             }
         }
     </style>

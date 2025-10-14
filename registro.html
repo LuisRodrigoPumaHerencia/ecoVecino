@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>Registro - EcoVecinos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -173,6 +173,57 @@
             margin: 0;
             font-weight: normal;
             cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .auth-box {
+                margin: 20px 0;
+            }
+
+            .auth-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .auth-tabs {
+                flex-direction: row;
+            }
+
+            .auth-tab {
+                font-size: 0.9rem;
+                padding: 12px 10px;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .back-home {
+                position: static;
+                margin: 10px;
+                display: inline-flex;
+            }
+
+            .auth-container {
+                padding: 10px;
+            }
+
+            .auth-header {
+                padding: 20px;
+            }
+
+            .auth-header i {
+                font-size: 2rem;
+            }
+
+            .auth-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .auth-body {
+                padding: 20px;
+            }
         }
     </style>
 </head>

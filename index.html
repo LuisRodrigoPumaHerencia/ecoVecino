@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>EcoVecinos - Comunidad Sostenible</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -274,8 +274,16 @@
                 font-size: 1.1rem;
             }
 
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .features {
                 padding: 40px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
             }
 
             .how-it-works,
@@ -283,8 +291,49 @@
                 padding: 40px 0;
             }
 
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
             .hero-buttons {
                 flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stat-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1.2rem;
             }
         }
     </style>

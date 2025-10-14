@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>Infórmate - EcoVecinos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -114,6 +114,8 @@
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 10px;
+            width: 100%;
+            overflow: hidden;
         }
 
         .calendar-day-header {
@@ -295,16 +297,41 @@
 
         @media (max-width: 768px) {
             .calendar-grid {
-                gap: 5px;
+                gap: 3px;
             }
 
             .calendar-day {
-                font-size: 0.9rem;
-                padding: 5px;
+                font-size: 0.8rem;
+                padding: 3px;
+            }
+
+            .calendar-day-header {
+                font-size: 0.8rem;
+                padding: 5px 2px;
             }
 
             .page-hero h1 {
                 font-size: 1.8rem;
+            }
+
+            .incident-category {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calendar-day {
+                font-size: 0.75rem;
+                padding: 2px;
+            }
+
+            .calendar-day-header {
+                font-size: 0.75rem;
             }
         }
     </style>
