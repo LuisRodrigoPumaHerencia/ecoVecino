@@ -85,23 +85,27 @@
         }
 
         .password-toggle input {
-            padding-right: 45px;
+            padding-right: 50px;
         }
 
         .password-toggle button {
             position: absolute;
-            right: 10px;
-            bottom: 12px;
+            right: 12px;
+            bottom: 0;
+            top: auto;
+            transform: none;
             background: none;
             border: none;
             color: var(--text-light);
             cursor: pointer;
-            font-size: 1.2rem;
-            padding: 5px;
+            font-size: 1.1rem;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: var(--transition);
+            height: 48px;
+            width: 40px;
         }
 
         .password-toggle button:hover {
@@ -208,6 +212,15 @@
             .social-login {
                 flex-direction: column;
             }
+
+            .password-toggle input {
+                font-size: 16px;
+                height: 48px;
+            }
+
+            .password-toggle button {
+                height: 48px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -235,6 +248,17 @@
 
             .auth-body {
                 padding: 20px;
+            }
+
+            .password-toggle input {
+                font-size: 16px;
+                height: 48px;
+                padding: 12px 50px 12px 15px;
+            }
+
+            .password-toggle button {
+                height: 48px;
+                font-size: 1rem;
             }
         }
     </style>
