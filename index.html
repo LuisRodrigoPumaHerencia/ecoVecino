@@ -662,22 +662,13 @@
     </footer>
 
     <!-- Floating Action Button -->
-    <a href="registro.html" class="btn" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-lg); z-index: 999;">
+    <a href="registro.html" class="fab-button">
         <i class="fas fa-plus"></i>
     </a>
 
+    <script src="menu.js"></script>
     <script>
-        // Menu toggle
-        document.getElementById('menuToggle')?.addEventListener('click', () => {
-            document.getElementById('navList').classList.toggle('active');
-        });
-
-        // Close menu when clicking on a link
-        document.querySelectorAll('.nav-list a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navList').classList.remove('active');
-            });
-        });
+        // Menu toggle - manejado por menu.js
 
         // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
